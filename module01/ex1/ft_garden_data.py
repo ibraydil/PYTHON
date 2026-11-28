@@ -12,11 +12,12 @@ class Plant:
         print(f"{self.name}: {self.height}cm, {self.age} days old")
 
 
-print("=== Garden Plant Registry ===")
-flowers = [("Nelumbo nucifera", 25, 30),
-           ("Helianthus annuus", 50, 42),
-           ("Lavandula angustifolia", 35, 28)]
-for name, height, age in flowers:
-    flo = Plant()
-    flo.info(name, height, age)
-    flo.show()
+if __name__ == "__main__":
+    print("=== Garden Plant Registry ===")
+    flowers = [("Nelumbo nucifera", 25, 30),
+               ("Helianthus annuus", 50, 42),
+               ("Lavandula angustifolia", 35, 28)]
+    for name, height, age in flowers:
+        flo = Plant()
+        flo.info(name, height, age)
+        flo.show()
