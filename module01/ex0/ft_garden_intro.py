@@ -1,6 +1,9 @@
 if __name__ == "__main__":
+    name = "Rose"
+    height = 25
+    age = 30
     print("=== Welcome to My Garden ===\n",
-          "Plant: Rose\n",
-          "Height: 25cm\n",
-          "Age: 30 days\n",
-          "=== End of Program ===")
+          f"Plant: {name}\n",
+          f"Height: {height}cm\n",
+          f"Age: {age} days\n",
+          "=== End of Program ===", sep="")
