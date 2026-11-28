@@ -4,24 +4,32 @@ class Plant:
                  h: float = 5.0,
                  a: int = 1) -> None:
         self._name = n
-        self._height = h
-        self._age = a
+        self._height = 5.0
+        self._age = 1
+        if self._check(h, "height"):
+            self._height = h
+        if self._check(a, "age"):
+            self._age = a
+
+    def _check(self, value: float, prop: str) -> bool:
+        if value < 0:
+            print(f"{self._name}: Error, {prop} can't be negative")
+            return False
+        return True
 
     def set_height(self, value: float) -> None:
-        if value < 0:
-            print(f"{self._name}: Error, height can't be negative")
-            print("Height update rejected")
-        else:
+        if self._check(value, "height"):
             self._height = value
             print(f"Height updated: {self._height}cm")
+        else:
+            print("Height update rejected")
 
     def set_age(self, value: int) -> None:
-        if value < 0:
-            print(f"{self._name}: Error, age can't be negative")
-            print("Age update rejected")
-        else:
+        if self._check(value, "age"):
             self._age = value
             print(f"Age updated: {self._age} days")
+        else:
+            print("Age update rejected")
 
     def get_height(self) -> float:
         return self._height
@@ -51,7 +59,7 @@ class Flower(Plant):
     def show(self) -> None:
         super().show()
         print(f"Color: {self._color}")
-        if self._bloomed is False:
+        if not self._bloomed:
             print(f"{self._name} has not bloomed yet")
         else:
             print(f"{self._name} is blooming beautifully!")
@@ -69,7 +77,7 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Trunk diameter is {self._trunk_diameter}cm")
+        print(f"Trunk diameter: {self._trunk_diameter}cm")
 
     def produce_shade(self) -> None:
         print(f"Tree {self._name} now produces a "
@@ -92,6 +100,7 @@ class Vegetable(Plant):
 
     def grow(self, extra: float = 0.2) -> None:
         super().grow(extra)
+        self._nutritional_value += 1
 
     def age(self, day: int = 1) -> None:
         super().age(day)
@@ -103,17 +112,20 @@ if __name__ == "__main__":
     print("=== Flower")
     rose = Flower("Rose", 15.0, 10, "red")
     rose.show()
+    print("[asking the rose to bloom]")
     rose.bloom()
     rose.show()
 
     print("\n=== Tree")
     oak = Tree("Oak", 200.0, 365, 5.0)
     oak.show()
+    print("[asking the oak to produce shade]")
     oak.produce_shade()
 
     print("\n=== Vegetable")
     tomato = Vegetable("Tomato", 5.0, 10, "April")
     tomato.show()
+    print("[make tomato grow and age for 20 days]")
     for i in range(20):
         tomato.grow(2.1)
         tomato.age()

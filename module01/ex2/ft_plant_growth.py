@@ -2,17 +2,19 @@ class Plant:
     name_atr: str
     height_atr: float
     age_atr: int
+    rate_atr: float
 
-    def info(self, n: str, h: float, a: int) -> None:
+    def info(self, n: str, h: float, a: int, r: float = 0.8) -> None:
         self.name_atr = n
         self.height_atr = h
         self.age_atr = a
+        self.rate_atr = r
 
     def show(self) -> None:
         print(f"{self.name_atr}: {self.height_atr}cm, {self.age_atr} days old")
 
-    def grow(self, extra: float = 0.2) -> None:
-        self.height_atr += extra
+    def grow(self) -> None:
+        self.height_atr += self.rate_atr
         self.height_atr = round(self.height_atr, 1)
 
     def age(self, day: int = 1) -> None:
@@ -23,7 +25,7 @@ if __name__ == "__main__":
     print("=== Garden Plant Growth ===")
 
     flo = Plant()
-    flo.info("Lotus", 20.0, 5)
+    flo.info("Rose", 25.0, 30, 0.8)
     flo.show()
     start = flo.height_atr
 

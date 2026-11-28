@@ -4,25 +4,33 @@ class Plant:
                  h: float = 5.0,
                  a: int = 1) -> None:
         self._name = n
-        self._height = h
-        self._age = a
+        self._height = 5.0
+        self._age = 1
         self._st = Plant._Stats()
+        if self._check(h, "height"):
+            self._height = h
+        if self._check(a, "age"):
+            self._age = a
+
+    def _check(self, value: float, prop: str) -> bool:
+        if value < 0:
+            print(f"{self._name}: Error, {prop} can't be negative")
+            return False
+        return True
 
     def set_height(self, value: float) -> None:
-        if value < 0:
-            print(f"{self._name}: Error, height can't be negative")
-            print("Height update rejected")
-        else:
+        if self._check(value, "height"):
             self._height = value
             print(f"Height updated: {self._height}cm")
+        else:
+            print("Height update rejected")
 
     def set_age(self, value: int) -> None:
-        if value < 0:
-            print(f"{self._name}: Error, age can't be negative")
-            print("Age update rejected")
-        else:
+        if self._check(value, "age"):
             self._age = value
             print(f"Age updated: {self._age} days")
+        else:
+            print("Age update rejected")
 
     def get_name(self) -> str:
         return self._name
@@ -72,7 +80,7 @@ class Plant:
         def add_show(self) -> None:
             self._show += 1
 
-        def tisk(self) -> None:
+        def display(self) -> None:
             print(f"Stats: {self._grow} grow, "
                   f"{self._age} age, {self._show} show")
 
@@ -88,7 +96,7 @@ class Flower(Plant):
     def show(self) -> None:
         super().show()
         print(f"Color: {self._color}")
-        if self._bloomed is False:
+        if not self._bloomed:
             print(f"{self._name} has not bloomed yet")
         else:
             print(f"{self._name} is blooming beautifully!")
@@ -106,8 +114,8 @@ class Tree(Plant):
         def add_shade(self) -> None:
             self._shade += 1
 
-        def tisk(self) -> None:
-            super().tisk()
+        def display(self) -> None:
+            super().display()
             print(f"{self._shade} shade")
 
     _st: _TreeStats
@@ -121,7 +129,7 @@ class Tree(Plant):
 
     def show(self) -> None:
         super().show()
-        print(f"Trunk diameter is {self._trunk_diameter}cm")
+        print(f"Trunk diameter: {self._trunk_diameter}cm")
 
     def produce_shade(self) -> None:
         self._st.add_shade()
@@ -145,6 +153,7 @@ class Vegetable(Plant):
 
     def grow(self, extra: float = 0.2) -> None:
         super().grow(extra)
+        self._nutritional_value += 1
 
     def age(self, day: int = 1) -> None:
         super().age(day)
@@ -164,12 +173,12 @@ class Seed(Flower):
 
     def bloom(self) -> None:
         super().bloom()
-        self._seed += 10
+        self._seed += 42
 
 
 def display_stat(plant: Plant) -> None:
-    print(f"[Statistics for {plant.get_name()}]")
-    plant.get_stat().tisk()
+    print(f"[statistics for {plant.get_name()}]")
+    plant.get_stat().display()
 
 
 if __name__ == "__main__":
