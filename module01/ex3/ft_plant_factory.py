@@ -18,14 +18,15 @@ class Plant:
         self.age_atr += day
 
 
-print("=== Plant Factory Output ===")
-flowers = [("Lotus", 20.0, 5),
-           ("Sunflower", 30.0, 15),
-           ("Lavender", 15.0, 8),
-           ("Rose", 25.0, 30),
-           ("Cactus", 7.0, 6)]
+if __name__ == "__main__":
+    print("=== Plant Factory Output ===")
+    flowers = [("Lotus", 20.0, 5),
+               ("Sunflower", 30.0, 15),
+               ("Lavender", 15.0, 8),
+               ("Rose", 25.0, 30),
+               ("Cactus", 7.0, 6)]
 
-for name, height, age in flowers:
-    flo = Plant(name, height, age)
-    print("Created: ", end="")
-    flo.show()
+    for name, height, age in flowers:
+        flo = Plant(name, height, age)
+        print("Created: ", end="")
+        flo.show()

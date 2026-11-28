@@ -40,13 +40,14 @@ class Plant:
         self._age += day
 
 
-print("=== Garden Security System ===")
-flo = Plant("Rose", 15.0, 10)
-print("Plant created: ", end="")
-flo.show()
-flo.set_height(25.0)
-flo.set_age(30)
-flo.set_height(-5.0)
-flo.set_age(-3)
-print("Current state: ", end="")
-flo.show()
+if __name__ == "__main__":
+    print("=== Garden Security System ===")
+    flo = Plant("Rose", 15.0, 10)
+    print("Plant created: ", end="")
+    flo.show()
+    flo.set_height(25.0)
+    flo.set_age(30)
+    flo.set_height(-5.0)
+    flo.set_age(-3)
+    print("Current state: ", end="")
+    flo.show()

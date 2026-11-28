@@ -19,16 +19,17 @@ class Plant:
         self.age_atr += day
 
 
-print("=== Garden Plant Growth ===")
+if __name__ == "__main__":
+    print("=== Garden Plant Growth ===")
 
-flo = Plant()
-flo.info("Lotus", 20.0, 5)
-flo.show()
-start = flo.height_atr
-
-for i in range(1, 8):
-    print(f"=== Day {i} ===")
-    flo.grow()
-    flo.age()
+    flo = Plant()
+    flo.info("Lotus", 20.0, 5)
     flo.show()
-print(f"Growth this week: {round(flo.height_atr - start, 1)}cm")
+    start = flo.height_atr
+
+    for i in range(1, 8):
+        print(f"=== Day {i} ===")
+        flo.grow()
+        flo.age()
+        flo.show()
+    print(f"Growth this week: {round(flo.height_atr - start, 1)}cm")

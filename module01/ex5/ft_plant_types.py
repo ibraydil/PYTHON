@@ -98,22 +98,23 @@ class Vegetable(Plant):
         self._nutritional_value += day
 
 
-print("=== Garden Plant Types ===")
-print("=== Flower")
-rose = Flower("Rose", 15.0, 10, "red")
-rose.show()
-rose.bloom()
-rose.show()
+if __name__ == "__main__":
+    print("=== Garden Plant Types ===")
+    print("=== Flower")
+    rose = Flower("Rose", 15.0, 10, "red")
+    rose.show()
+    rose.bloom()
+    rose.show()
 
-print("\n=== Tree")
-oak = Tree("Oak", 200.0, 365, 5.0)
-oak.show()
-oak.produce_shade()
+    print("\n=== Tree")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    oak.show()
+    oak.produce_shade()
 
-print("\n=== Vegetable")
-tomato = Vegetable("Tomato", 5.0, 10, "April")
-tomato.show()
-for i in range(20):
-    tomato.grow(2.1)
-    tomato.age()
-tomato.show()
+    print("\n=== Vegetable")
+    tomato = Vegetable("Tomato", 5.0, 10, "April")
+    tomato.show()
+    for i in range(20):
+        tomato.grow(2.1)
+        tomato.age()
+    tomato.show()
