@@ -46,6 +46,9 @@ class Plant:
         self._age += day
         self._st.add_age()
 
+    def get_stat(self) -> "Plant._Stats":
+        return self._st
+
     @staticmethod
     def older_year(a: int) -> bool:
         return a > 365
@@ -73,9 +76,6 @@ class Plant:
             print(f"Stats: {self._grow} grow, "
                   f"{self._age} age, {self._show} show")
 
-        def get_stat(self) -> "Plant._Stats":
-            return self.st
-
 
 class Flower(Plant):
     def __init__(self, n: str,
@@ -99,17 +99,17 @@ class Flower(Plant):
 
 class Tree(Plant):
     class _TreeStats(Plant._Stats):
-            def __init__(self) -> None:
-                super().__init__()
-                self._shade = 0
-    
-            def add_shade(self) -> None:
-                self._shade += 1
-    
-            def tisk(self) -> None:
-                super().tisk()
-                print(f"{self._shade} shade")
-    
+        def __init__(self) -> None:
+            super().__init__()
+            self._shade = 0
+
+        def add_shade(self) -> None:
+            self._shade += 1
+
+        def tisk(self) -> None:
+            super().tisk()
+            print(f"{self._shade} shade")
+
     _st: _TreeStats
 
     def __init__(self, n: str,
@@ -168,5 +168,51 @@ class Seed(Flower):
 
 
 def display_stat(plant: Plant) -> None:
-    print(f"[Statistics for {self._name}]")
+    print(f"[Statistics for {plant.get_name()}]")
+    plant.get_stat().tisk()
+
+
+if __name__ == "__main__":
+    print("=== Garden statistics ===")
+
     print()
+    print("=== Check year-old")
+    print(f"Is 30 days more than a year? -> {Plant.older_year(30)}")
+    print(f"Is 400 days more than a year? -> {Plant.older_year(400)}")
+
+    print()
+    print("=== Flower")
+    rose = Flower("Rose", 15.0, 10, "red")
+    rose.show()
+    display_stat(rose)
+    print("[asking the rose to grow and bloom]")
+    rose.grow(8.0)
+    rose.bloom()
+    rose.show()
+    display_stat(rose)
+
+    print()
+    print("=== Tree")
+    oak = Tree("Oak", 200.0, 365, 5.0)
+    oak.show()
+    display_stat(oak)
+    print("[asking the oak to produce shade]")
+    oak.produce_shade()
+    display_stat(oak)
+
+    print()
+    print("=== Seed")
+    sunflower = Seed("Sunflower", 80.0, 45, "yellow")
+    sunflower.show()
+    print("[make sunflower grow, age and bloom]")
+    sunflower.grow(30.0)
+    sunflower.age(20)
+    sunflower.bloom()
+    sunflower.show()
+    display_stat(sunflower)
+
+    print()
+    print("=== Anonymous")
+    unknown = Plant.anonym()
+    unknown.show()
+    display_stat(unknown)
